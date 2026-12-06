@@ -1,0 +1,1 @@
+{"run": "parallel-regions-efficient-opencode-go_deepseek-v4.1-flash-22", "input": 1003382, "cache_read": 35684224, "cache_write": 0, "output": 134118, "reasoning": 350482, "steps": 552, "calls_by_role": {"team": 552}, "work": 26731733, "coordination": 10440473, "total": 37172206, "billable_in": 1003382, "model": "opencode-go/deepseek-v4.1-flash", "list_cost_usd": 1.096639944}

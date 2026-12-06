@@ -1,6 +1,6 @@
 # seamlock-bench
 
-A multi-language benchmark for **teams of AI coding agents building one project in parallel**, and the empirical evaluation harness for [Seamlock](https://github.com/lucas-rus/seamlock).
+A multi-language benchmark for **teams of AI coding agents building one project in parallel**, and the empirical evaluation harness for [Seamlock](https://seamlock.io/) ([GitHub](https://github.com/lucas-rus/seamlock)).
 
 ## Benchmark Suites
 
@@ -56,12 +56,23 @@ To test whether each layer of Seamlock is necessary—and how it compares agains
 
 Full Seamlock achieves **98.9% notice precision** (`186/188`, 95% Wilson CI `[96.2–99.7%]`), `0.100s` detection latency, and `55.7` automatic verified region unions per run. Removing any single mechanism either degrades correctness (`no-gate`, `contracts`, `no-notices`) or multiplies serialisation and wall time (`allcontracts`: +44% time, 3.7× serialisation; `no-notices`: +58% time, +16M tokens). Both industry baselines fail badly (`fileleases`: 309.7/652 with 2.3× higher serialisation; `overlaps`: 246.3/652).
 
+### Head-to-Head: Seamlock `v0.4.0` vs. Cork `0.1.0` (`opencode-go/deepseek-v4.1-flash`)
+
+Direct comparison on both public suites using the same model, worktree layout, and evaluators ([full report](results/ds-v040-cork-h2h/report.md)):
+
+| Suite | Tool | Tests Passed | Raw Conflicts | Wall Time | Total Tokens | Billable Fresh Input |
+|---|---|---:|---:|---:|---:|---:|
+| **Polyglot Full-Stack** (6 agents, 30 E2E) | **Seamlock `v0.4.0`** | **30/30** | **0 / 6** | **10.9 min** | **6.18M** | **334K** |
+| | Cork `0.1.0` (+ Integrator) | 27/30 | 5 / 6 | 13.1 min | 13.94M | 620K |
+| **CommonMark** (12 agents, 652 spec) | **Seamlock `v0.4.0`** | **652/652** | **0 / 12** | 25.8 min | **37.17M** | **1.003M** |
+| | Cork `0.1.0` (+ Integrator) | 652/652 | 8 / 12 | **23.1 min** | 37.84M | 1.257M |
+
 ---
 
 ## Release & Study History
 
 <details>
-<summary><strong>Version-by-version progression (v0.1 → v0.3.6)</strong></summary>
+<summary><strong>Version-by-version progression (v0.1 → v0.4.0)</strong></summary>
 
 | Release | Key Changes | CommonMark (12 agents) | Polyglot Full-Stack (6 agents) |
 |---|---|---|---|
@@ -70,7 +81,8 @@ Full Seamlock achieves **98.9% notice precision** (`186/188`, 95% Wilson CI `[96
 | **v0.3.0** | Renamed from Concord to Seamlock; added `projects/fullstack` suite. | `652/652`, `0` conflicts, `22.3 min`, `39.8M` tok, `$1.09` (DeepSeek) | `30/30`, `0` conflicts, `13.3 min`, `11.1M` tok, `$0.44` (n=3; [report](results/ds-fullstack-030/report.md)) |
 | **v0.3.1** | OpenCode 2.x `shell`/`execute` hook fix, worktree/log-snooping guard, compact region notices, `silent_wait` livelock fix. | `652/652`, `0` conflicts, **`20.0 min`**, **`34.0M` tok**, **`$0.99`** (DeepSeek) | `30/30`, `0` conflicts, **`8.8 min`**, **`7.7M` tok**, **`$0.40`** (n=2) |
 | **v0.3.2 – v0.3.4** | Multi-registry publishing (npm, PyPI, crates.io, Homebrew, MCP Registry), native Windows support, and 8-client `seamlock setup`. | Same coordination engine as `v0.3.1` | Same coordination engine as `v0.3.1` |
-| **v0.3.5 – v0.3.6** *(current)* | Peer-Hunk Survival Gate, diff-against-base `--type-check`, incremental `RepoIndex` + lock-free refresh, file-existence leases, batched `peer_check_gate`, read-only `auto_ack` fast-path, pre-existing-only lean hand-off silence. | `652/652`, `0` conflicts, **`16.3 min`**, `55.3M` tok, **`$0.41`** (`hy4`, n=3; [report](results/hy4-ablations/report.md)) · `23.1 min`, `38.0M` tok, `$1.10` (DeepSeek, n=3; `4.1%` serial., `98.7%` prec.) | — |
+| **v0.3.5 – v0.3.6** | Peer-Hunk Survival Gate, diff-against-base `--type-check`, incremental `RepoIndex` + lock-free refresh, file-existence leases, batched `peer_check_gate`, read-only `auto_ack` fast-path, pre-existing-only lean hand-off silence. | `652/652`, `0` conflicts, **`16.3 min`**, `55.3M` tok, **`$0.41`** (`hy4`, n=3; [report](results/hy4-ablations/report.md)) · `23.1 min`, `38.0M` tok, `$1.10` (DeepSeek, n=3; `4.1%` serial., `98.7%` prec.) | — |
+| **v0.4.0** *(current)* | Ambient interactive daemon (`seamlock daemon` + `setup --hooks` for Claude Code, OpenCode, Cursor), PageRank turn-0 & `UserPromptSubmit` briefing, span-aware `PreToolUse`, 16 MCP tools, `tsconfig.json` `paths`, `--merge-driver auto`, 11 languages + 4 schemas. | `652/652`, `0` conflicts, `552` steps, **`37.2M` tok**, `$1.10` (`1.65%` serial., **`100.0%` prec.**; [report](results/ds-v040-cork-h2h/report.md)) | **`30/30`**, **`0` conflicts**, **`10.9 min`**, **`6.18M` tok**, **`$0.40`** (`1.0%` serial., `100.0%` prec.) |
 
 </details>
 
