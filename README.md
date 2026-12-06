@@ -61,7 +61,7 @@ Full Seamlock achieves **98.9% notice precision** (`186/188`, 95% Wilson CI `[96
 ## Release & Study History
 
 <details>
-<summary><strong>Version-by-version progression (v0.1 → v0.3.4)</strong></summary>
+<summary><strong>Version-by-version progression (v0.1 → v0.3.6)</strong></summary>
 
 | Release | Key Changes | CommonMark (12 agents) | Polyglot Full-Stack (6 agents) |
 |---|---|---|---|
@@ -69,7 +69,8 @@ Full Seamlock achieves **98.9% notice precision** (`186/188`, 95% Wilson CI `[96
 | **v0.2.0 – v0.2.4** | Lean finish gate default, `--trim-outputs` (8,000-char head/tail), finish-order integration, silent waits, base-failure filtering. | `652/652`, `0` conflicts, `20.6 min`, `61.2M` tok, `$0.41` (`hy4`, n=3) · `20.6 min`, `34.6M` tok, `$1.00` (DeepSeek) | — |
 | **v0.3.0** | Renamed from Concord to Seamlock; added `projects/fullstack` suite. | `652/652`, `0` conflicts, `22.3 min`, `39.8M` tok, `$1.09` (DeepSeek) | `30/30`, `0` conflicts, `13.3 min`, `11.1M` tok, `$0.44` (n=3; [report](results/ds-fullstack-030/report.md)) |
 | **v0.3.1** | OpenCode 2.x `shell`/`execute` hook fix, worktree/log-snooping guard, compact region notices, `silent_wait` livelock fix. | `652/652`, `0` conflicts, **`20.0 min`**, **`34.0M` tok**, **`$0.99`** (DeepSeek) | `30/30`, `0` conflicts, **`8.8 min`**, **`7.7M` tok**, **`$0.40`** (n=2) |
-| **v0.3.2 – v0.3.4** *(current)* | Multi-registry publishing (npm, PyPI, crates.io, Homebrew, MCP Registry), native Windows support, and 8-client `seamlock setup`. | Same coordination engine as `v0.3.1` | Same coordination engine as `v0.3.1` |
+| **v0.3.2 – v0.3.4** | Multi-registry publishing (npm, PyPI, crates.io, Homebrew, MCP Registry), native Windows support, and 8-client `seamlock setup`. | Same coordination engine as `v0.3.1` | Same coordination engine as `v0.3.1` |
+| **v0.3.5 – v0.3.6** *(current)* | Peer-Hunk Survival Gate, diff-against-base `--type-check`, incremental `RepoIndex` + lock-free refresh, file-existence leases, batched `peer_check_gate`, read-only `auto_ack` fast-path, pre-existing-only lean hand-off silence. | `652/652`, `0` conflicts, **`16.3 min`**, `55.3M` tok, **`$0.41`** (`hy4`, n=3; [report](results/hy4-ablations/report.md)) · `23.1 min`, `38.0M` tok, `$1.10` (DeepSeek, n=3; `4.1%` serial., `98.7%` prec.) | — |
 
 </details>
 
