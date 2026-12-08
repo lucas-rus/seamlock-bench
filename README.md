@@ -22,7 +22,7 @@ Six agents build an issue-tracker web application across SQLite (`db/schema.sql`
 
 ## Latest Results (DeepSeek V4.1 Flash + Pre-Registered Baselines)
 
-On 12-agent CommonMark, **uncoordinated parallel agents (`parallel-off`) collapse to 199/652** (~9 merge conflicts, ~302 integration-loss regressions), and a **single sequential agent takes 65.1 min** (`3.1×` slower than Seamlock). The primary head-to-head comparison below is against the strongest baseline, **`parallel-integrator`** (all DeepSeek runs use `opencode-go/deepseek-v4.1-flash`, default `--mode enforce --regions --trim-outputs`, list-price API cost; [protocol](PROTOCOL.md)). The coordination engine has been unchanged since `v0.3.1` (`v0.3.2–v0.3.4` added multi-registry packaging, Windows support, and 8-client auto-setup):
+On 12-agent CommonMark, **uncoordinated parallel agents (`parallel-off`) collapse to 199/652** (~9 merge conflicts, ~302 integration-loss regressions), and a **single sequential agent takes 63.1 min** on the same model (`hy4-flash`, n=2, [report](results/hy4-seq/report.md); `3.9×` slower than Seamlock). The primary head-to-head comparison below is against the strongest baseline, **`parallel-integrator`** (all DeepSeek runs use `opencode-go/deepseek-v4.1-flash`, default `--mode enforce --regions --trim-outputs`, list-price API cost; [protocol](PROTOCOL.md)). The coordination engine has been unchanged since `v0.3.1` (`v0.3.2–v0.3.4` added multi-registry packaging, Windows support, and 8-client auto-setup):
 
 | Benchmark Suite | Condition | Tests Passed | Conflicts | Wall Time | Total Tokens | List Cost |
 |---|---|---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ On 12-agent CommonMark, **uncoordinated parallel agents (`parallel-off`) collaps
 | | `parallel-integrator` (`deepseek-v4.1-flash`, n=4) | 652/652 | ~9 resolved | 31.7 min | 43.8M | $1.15 |
 | | `parallel-fileleases` (whole-file locks, `hy4`, n=3) | 309.7/652 *(broken)* | 6.3 unresolved | 12.8 min | 41.4M | $0.36 |
 | | `parallel-overlaps` (passive warnings, `hy4`, n=3) | 246.3/652 *(broken)* | 6.3 unresolved | 10.2 min | 35.0M | $0.32 |
-| | `sequential` (1 agent, `hy4` n=5) | 651.2/652 | 0 | 65.1 min *(4.0× slower)* | 34.0M | — |
+| | `sequential` (1 agent, `hy4-flash`, n=2; [report](results/hy4-seq/report.md)) | 652/652 | 0 | 63.1 min *(3.9× slower)* | 34.2M | $0.29 |
 | | `parallel-off` (uncoordinated, `hy4` n=5) | 199/652 *(broken)* | ~9 unresolved | 13.7 min | 48.0M | — |
 | **6-agent Polyglot Full-Stack** (`projects/fullstack`, 30 live E2E) | **Seamlock** (n=2) | **30/30** | **0** | **8.8 min** | **7.7M** | $0.40 |
 | | `parallel-integrator` (n=3) | 30/30 | 5–6 resolved | 13.8 min | 8.2M | **$0.33** |
