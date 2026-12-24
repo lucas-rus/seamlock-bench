@@ -20,6 +20,19 @@ Six agents build an issue-tracker web application across SQLite (`db/schema.sql`
 
 ---
 
+## Seamlock Teams `v0.3.27` (December 24, 2026)
+
+Three simulated people per project, both projects at once (18 agents) on one machine, `opencode-go/deepseek-v4.1-flash`, n = 3 ([full report](results/teams-v0327/report.md)):
+
+| Benchmark Suite | Tests Passed | Wall Time (each run) | Mean Time | Mean Tokens |
+|---|---:|---:|---:|---:|
+| **CommonMark** (12 agents) | **652/652** in every run | 9.3 / 10.4 / 12.1 min | **10.6 min** | 10.5M |
+| **Full-Stack** (6 agents) | **30/30** in every run | 12.5 / 5.6 / 6.7 min | **8.3 min** | 3.8M |
+
+Integrator runs on the same machine and day are in progress. The first one (Full-Stack) took 5.3 min and passed 27/30, so the older integrator times below should not be compared directly with these.
+
+---
+
 ## Latest Results (DeepSeek V4.1 Flash + Pre-Registered Baselines)
 
 On 12-agent CommonMark, **uncoordinated parallel agents (`parallel-off`) collapse to 199/652** (~9 merge conflicts, ~302 integration-loss regressions), and a **single sequential agent takes 60.1 min** on the same model (`hy4-flash`, n=3, [report](results/hy4-seq/report.md); `3.7×` slower than Seamlock). The primary head-to-head comparison below is against the strongest baseline, **`parallel-integrator`** (all DeepSeek runs use `opencode-go/deepseek-v4.1-flash`, default `--mode enforce --regions --trim-outputs`, list-price API cost; [protocol](PROTOCOL.md)). The coordination engine has been unchanged since `v0.3.1` (`v0.3.2–v0.3.4` added multi-registry packaging, Windows support, and 8-client auto-setup):
