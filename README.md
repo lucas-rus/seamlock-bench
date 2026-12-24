@@ -22,14 +22,16 @@ Six agents build an issue-tracker web application across SQLite (`db/schema.sql`
 
 ## Seamlock Teams `v0.3.27` (December 24, 2026)
 
-Three simulated people per project, both projects at once (18 agents) on one machine, `opencode-go/deepseek-v4.1-flash`, n = 3 ([full report](results/teams-v0327/report.md)):
+Three simulated people per project, both projects at once (18 agents). Both conditions ran on the same machine, day and model (`opencode-go/deepseek-v4.1-flash`), n = 3 each ([full report](results/teams-v0327/report.md)):
 
-| Benchmark Suite | Tests Passed | Wall Time (each run) | Mean Time | Mean Tokens |
-|---|---:|---:|---:|---:|
-| **CommonMark** (12 agents) | **652/652** in every run | 9.3 / 10.4 / 12.1 min | **10.6 min** | 10.5M |
-| **Full-Stack** (6 agents) | **30/30** in every run | 12.5 / 5.6 / 6.7 min | **8.3 min** | 3.8M |
+| Benchmark Suite | Condition | Tests Passed | Time (each run) | Mean Time | Mean Tokens |
+|---|---|---:|---:|---:|---:|
+| **CommonMark** (12 agents) | **Seamlock Teams** | 652/652 in every run | 9.3 / 10.4 / 12.1 min | **10.6 min** | **10.5M** |
+| | `parallel-integrator` | 652/652 in every run | 11.1 / 18.9 / 16.1 min | 15.4 min | 15.0M |
+| **Full-Stack** (6 agents) | **Seamlock Teams** | **30/30 in every run** | 12.5 / 5.6 / 6.7 min | 8.3 min | 3.8M |
+| | `parallel-integrator` | 27, 30 and 30 of 30 | 5.3 / 5.8 / 4.3 min | **5.2 min** | **2.4M** |
 
-Integrator runs on the same machine and day are in progress. The first one (Full-Stack) took 5.3 min and passed 27/30, so the older integrator times below should not be compared directly with these.
+With 12 agents on closely connected code, Seamlock took 31% less time and used 30% fewer tokens. With 6 agents the integrator was faster and cheaper, but one of its three runs failed 3 tests. The results below are older and come from other days, so their times should not be compared directly with these.
 
 ---
 
