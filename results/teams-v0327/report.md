@@ -2,7 +2,7 @@
 
 **Date:** December 24, 2026
 **Model:** `opencode-go/deepseek-v4.1-flash`, OpenCode CLI
-**Runs:** 3 per project and condition, all on the same machine, day and model.
+**Runs:** 3 per project and condition (one Full-Stack run is left out of the mean, see below), all on the same machine, day and model.
 
 ## Summary
 
@@ -10,11 +10,11 @@
 |---|---|---:|---:|---:|
 | **CommonMark** (12 agents) | **Seamlock Teams** | 652/652 in every run | **10.6 min** | **10.5M** |
 | | `parallel-integrator` | 652/652 in every run | 15.4 min | 15.0M |
-| **Full-Stack** (6 agents) | **Seamlock Teams** | **30/30 in every run** | 8.3 min | 3.8M |
+| **Full-Stack** (6 agents) | **Seamlock Teams** (n = 2, without run 1) | **30/30 in every run** | 6.2 min | 3.5M |
 | | `parallel-integrator` | 27, 30 and 30 of 30 | **5.2 min** | **2.4M** |
 
 - **CommonMark, 12 agents:** Seamlock Teams took 31% less time and used 30% fewer tokens, with the same test result.
-- **Full-Stack, 6 agents:** the integrator was faster and used fewer tokens. This also holds without Seamlock's slow first run (6.2 min for runs 2 and 3). One of its three runs failed 3 tests; no Seamlock run failed any.
+- **Full-Stack, 6 agents:** the integrator was faster and used fewer tokens. Seamlock's mean leaves out run 1 (12.5 min), which hit a waiting bug that was fixed before the release; with it, the mean is 8.3 min and 3.8M tokens. One of its three runs failed 3 tests; no Seamlock run failed any.
 - With three runs per condition these are indications, not statistically firm results. On CommonMark the ranges overlap: Seamlock 9.3 to 12.1 min, integrator 11.1 to 18.9 min.
 - The integrator was much faster here than in the [December 16 study](../v0441-multimodel/report.md) (22.3 and 13.5 min), so times from different days should not be compared.
 
@@ -26,10 +26,10 @@
 | | 2 | 652/652 | 10.4 min | 10.14M | 633k | 243 |
 | | 3 | 652/652 | 12.1 min | 12.22M | 702k | 287 |
 | | **Mean** | **652/652** | **10.6 min** | **10.49M** | **689k** | **253** |
-| **Full-Stack** (6 agents) | 1 | 30/30 | 12.5 min | 4.26M | 348k | 156 |
+| **Full-Stack** (6 agents) | 1 (before the fix, not in the mean) | 30/30 | 12.5 min | 4.26M | 348k | 156 |
 | | 2 | 30/30 | 5.6 min | 3.31M | 197k | 129 |
 | | 3 | 30/30 | 6.7 min | 3.71M | 243k | 122 |
-| | **Mean** | **30/30** | **8.3 min** | **3.76M** | **262k** | **136** |
+| | **Mean of runs 2 and 3** | **30/30** | **6.2 min** | **3.51M** | **220k** | **126** |
 
 ## `parallel-integrator`, each run
 
@@ -56,7 +56,7 @@
 
 The runs did not all use the same build:
 
-- **Run 1** used a build from shortly before the release. In Full-Stack, two agents had finished but had left a search of the whole disk running in the background. Seamlock waited five minutes for each, which is why the run took 12.5 minutes. It is kept in the mean.
+- **Run 1** used a build from shortly before the release. In Full-Stack, two agents had finished but had left a search of the whole disk running in the background. Seamlock waited five minutes for each, which is why the run took 12.5 minutes. It is listed above but not in the mean.
 - **Run 2** used a build with that fixed: a leftover command is stopped after 30 seconds. It differs from the release only in the wording of one Windows message.
 - **Run 3** used the released `v0.3.27` client.
 

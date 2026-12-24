@@ -28,8 +28,10 @@ Three simulated people per project, both projects at once (18 agents). Both cond
 |---|---|---:|---:|---:|---:|
 | **CommonMark** (12 agents) | **Seamlock Teams** | 652/652 in every run | 9.3 / 10.4 / 12.1 min | **10.6 min** | **10.5M** |
 | | `parallel-integrator` | 652/652 in every run | 11.1 / 18.9 / 16.1 min | 15.4 min | 15.0M |
-| **Full-Stack** (6 agents) | **Seamlock Teams** | **30/30 in every run** | 12.5 / 5.6 / 6.7 min | 8.3 min | 3.8M |
+| **Full-Stack** (6 agents) | **Seamlock Teams** | **30/30 in every run** | 5.6 / 6.7 min (n = 2)* | 6.2 min | 3.5M |
 | | `parallel-integrator` | 27, 30 and 30 of 30 | 5.3 / 5.8 / 4.3 min | **5.2 min** | **2.4M** |
+
+\* A first Full-Stack run (12.5 min, 30/30) is left out of the mean: it hit a waiting bug that was fixed before the release ([details](results/teams-v0327/report.md#differences-between-the-three-seamlock-runs)).
 
 With 12 agents on closely connected code, Seamlock took 31% less time and used 30% fewer tokens. With 6 agents the integrator was faster and cheaper, but one of its three runs failed 3 tests. The results below are older and come from other days, so their times should not be compared directly with these.
 
